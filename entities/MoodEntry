@@ -1,0 +1,54 @@
+{
+  "name": "MoodEntry",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time of entry"
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "okay",
+        "low",
+        "anxious",
+        "stressed"
+      ],
+      "description": "Current mood state"
+    },
+    "energy_level": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Energy level 1-10"
+    },
+    "stress_level": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Stress level 1-10"
+    },
+    "sleep_hours": {
+      "type": "number",
+      "description": "Hours of sleep"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mood triggers or factors"
+    }
+  },
+  "required": [
+    "date",
+    "mood"
+  ]
+}

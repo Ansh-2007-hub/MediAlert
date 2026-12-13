@@ -1,0 +1,110 @@
+{
+  "name": "HealthGoal",
+  "type": "object",
+  "properties": {
+    "goal_type": {
+      "type": "string",
+      "enum": [
+        "adherence",
+        "vitals",
+        "mood",
+        "weight",
+        "exercise",
+        "custom"
+      ],
+      "description": "Type of health goal"
+    },
+    "title": {
+      "type": "string",
+      "description": "Goal title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Goal description"
+    },
+    "target_value": {
+      "type": "number",
+      "description": "Target value to achieve"
+    },
+    "current_value": {
+      "type": "number",
+      "default": 0,
+      "description": "Current progress value"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Target completion date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "abandoned"
+      ],
+      "default": "active",
+      "description": "Goal status"
+    },
+    "ai_suggestions": {
+      "type": "string",
+      "description": "AI-generated suggestions for achieving goal"
+    },
+    "parent_goal_id": {
+      "type": "string",
+      "description": "ID of parent goal if this is a sub-goal"
+    },
+    "sub_goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of sub-goal IDs"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Goal IDs that must be completed first"
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string"
+          },
+          "achieved": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Milestone tracking"
+    },
+    "challenge_mode": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is an AI-generated challenge"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "default": "medium",
+      "description": "Challenge difficulty"
+    }
+  },
+  "required": [
+    "goal_type",
+    "title",
+    "target_value"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "MedicalDocument",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "lab_result",
+        "doctor_note",
+        "prescription",
+        "imaging",
+        "ehr_export",
+        "other"
+      ],
+      "description": "Type of medical document"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of uploaded document"
+    },
+    "upload_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When document was uploaded"
+    },
+    "extracted_data": {
+      "type": "object",
+      "description": "AI-extracted key information"
+    },
+    "ai_summary": {
+      "type": "string",
+      "description": "AI-generated summary"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Document tags"
+    },
+    "is_encrypted": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether document is encrypted"
+    }
+  },
+  "required": [
+    "title",
+    "document_type",
+    "file_url"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "FamilyEvent",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Event title"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "appointment",
+        "medication_reminder",
+        "test",
+        "checkup",
+        "other"
+      ],
+      "description": "Type of event"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event date and time"
+    },
+    "family_member_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Family members involved"
+    },
+    "location": {
+      "type": "string",
+      "description": "Event location"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "reminder_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether reminder was sent"
+    }
+  },
+  "required": [
+    "title",
+    "event_type",
+    "event_date"
+  ]
+}

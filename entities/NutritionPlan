@@ -1,0 +1,64 @@
+{
+  "name": "NutritionPlan",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Plan name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Plan description"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Start date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "End date"
+    },
+    "daily_calories": {
+      "type": "number",
+      "description": "Target daily calories"
+    },
+    "meal_suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "meal_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "calories": {
+            "type": "number"
+          },
+          "benefits": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "AI-generated meal suggestions"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether plan is active"
+    }
+  },
+  "required": [
+    "name",
+    "start_date"
+  ]
+}

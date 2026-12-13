@@ -1,0 +1,45 @@
+{
+  "name": "HealthVital",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time of measurement"
+    },
+    "blood_pressure_systolic": {
+      "type": "number",
+      "description": "Systolic blood pressure (mmHg)"
+    },
+    "blood_pressure_diastolic": {
+      "type": "number",
+      "description": "Diastolic blood pressure (mmHg)"
+    },
+    "heart_rate": {
+      "type": "number",
+      "description": "Heart rate (bpm)"
+    },
+    "glucose_level": {
+      "type": "number",
+      "description": "Blood glucose level (mg/dL)"
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "okay",
+        "bad",
+        "terrible"
+      ],
+      "description": "Daily mood"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "date"
+  ]
+}

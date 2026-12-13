@@ -1,0 +1,45 @@
+{
+  "name": "MedicineDatabase",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Medicine name"
+    },
+    "generic_name": {
+      "type": "string",
+      "description": "Generic/chemical name"
+    },
+    "dosage": {
+      "type": "string",
+      "description": "Standard dosage"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "Manufacturer name"
+    },
+    "description": {
+      "type": "string",
+      "description": "What the medicine is for"
+    },
+    "instructions": {
+      "type": "string",
+      "description": "Standard instructions"
+    },
+    "side_effects": {
+      "type": "string",
+      "description": "Common side effects"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Medicine image URL"
+    },
+    "qr_code_data": {
+      "type": "string",
+      "description": "QR code data for scanning"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

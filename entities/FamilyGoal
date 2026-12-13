@@ -1,0 +1,69 @@
+{
+  "name": "FamilyGoal",
+  "type": "object",
+  "properties": {
+    "family_member_id": {
+      "type": "string",
+      "description": "ID of the family member"
+    },
+    "goal_type": {
+      "type": "string",
+      "enum": [
+        "adherence",
+        "vitals",
+        "mood",
+        "weight",
+        "exercise",
+        "custom"
+      ],
+      "description": "Type of health goal"
+    },
+    "title": {
+      "type": "string",
+      "description": "Goal title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Goal description"
+    },
+    "target_value": {
+      "type": "number",
+      "description": "Target value to achieve"
+    },
+    "current_value": {
+      "type": "number",
+      "default": 0,
+      "description": "Current progress value"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Target completion date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "abandoned"
+      ],
+      "default": "active",
+      "description": "Goal status"
+    },
+    "set_by": {
+      "type": "string",
+      "description": "Email of user who set the goal"
+    },
+    "consent_given": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether family member consented"
+    }
+  },
+  "required": [
+    "family_member_id",
+    "goal_type",
+    "title",
+    "target_value"
+  ]
+}

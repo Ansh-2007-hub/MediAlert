@@ -1,0 +1,59 @@
+{
+  "name": "WearableData",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data timestamp"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "fitbit",
+        "apple_health",
+        "google_fit",
+        "manual"
+      ],
+      "description": "Data source"
+    },
+    "steps": {
+      "type": "number",
+      "description": "Steps count"
+    },
+    "heart_rate": {
+      "type": "number",
+      "description": "Average heart rate (bpm)"
+    },
+    "sleep_hours": {
+      "type": "number",
+      "description": "Hours of sleep"
+    },
+    "sleep_quality": {
+      "type": "string",
+      "enum": [
+        "poor",
+        "fair",
+        "good",
+        "excellent"
+      ],
+      "description": "Sleep quality"
+    },
+    "active_minutes": {
+      "type": "number",
+      "description": "Active minutes"
+    },
+    "calories_burned": {
+      "type": "number",
+      "description": "Calories burned"
+    },
+    "distance_km": {
+      "type": "number",
+      "description": "Distance traveled in km"
+    }
+  },
+  "required": [
+    "date",
+    "source"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "ShoppingList",
+  "type": "object",
+  "properties": {
+    "medication_name": {
+      "type": "string",
+      "description": "Name of medication"
+    },
+    "quantity_needed": {
+      "type": "number",
+      "description": "Quantity needed"
+    },
+    "is_purchased": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether item is purchased"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "medication_name",
+    "quantity_needed"
+  ]
+}

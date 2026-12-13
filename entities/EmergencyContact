@@ -1,0 +1,41 @@
+{
+  "name": "EmergencyContact",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Contact name"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address"
+    },
+    "relationship": {
+      "type": "string",
+      "description": "Relationship to user"
+    },
+    "notify_for_critical_alerts": {
+      "type": "boolean",
+      "default": true,
+      "description": "Send critical health alerts"
+    },
+    "notify_for_missed_meds": {
+      "type": "boolean",
+      "default": true,
+      "description": "Notify if medications are missed"
+    },
+    "is_primary": {
+      "type": "boolean",
+      "default": false,
+      "description": "Primary emergency contact"
+    }
+  },
+  "required": [
+    "name",
+    "phone"
+  ]
+}

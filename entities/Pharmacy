@@ -1,0 +1,36 @@
+{
+  "name": "Pharmacy",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Pharmacy name"
+    },
+    "address": {
+      "type": "string",
+      "description": "Pharmacy address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address"
+    },
+    "estimated_delivery_days": {
+      "type": "number",
+      "default": 3,
+      "description": "Estimated delivery time in days"
+    },
+    "is_preferred": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mark as preferred pharmacy"
+    }
+  },
+  "required": [
+    "name",
+    "phone"
+  ]
+}

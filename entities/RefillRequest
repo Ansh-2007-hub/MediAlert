@@ -1,0 +1,41 @@
+{
+  "name": "RefillRequest",
+  "type": "object",
+  "properties": {
+    "medication_name": {
+      "type": "string",
+      "description": "Name of medication"
+    },
+    "medication_id": {
+      "type": "string",
+      "description": "ID of the medication"
+    },
+    "quantity_requested": {
+      "type": "number",
+      "description": "Quantity requested"
+    },
+    "pharmacy_email": {
+      "type": "string",
+      "description": "Pharmacy email"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "filled",
+        "cancelled"
+      ],
+      "default": "pending",
+      "description": "Status of the request"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "medication_name",
+    "quantity_requested"
+  ]
+}

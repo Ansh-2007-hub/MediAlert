@@ -1,0 +1,50 @@
+{
+  "name": "WellnessScore",
+  "type": "object",
+  "properties": {
+    "total_points": {
+      "type": "number",
+      "default": 0,
+      "description": "Total wellness points earned"
+    },
+    "current_streak": {
+      "type": "number",
+      "default": 0,
+      "description": "Current medication adherence streak"
+    },
+    "best_streak": {
+      "type": "number",
+      "default": 0,
+      "description": "Best streak achieved"
+    },
+    "badges_earned": {
+      "type": "number",
+      "default": 0,
+      "description": "Total badges earned"
+    },
+    "goals_completed": {
+      "type": "number",
+      "default": 0,
+      "description": "Total goals completed"
+    },
+    "level": {
+      "type": "number",
+      "default": 1,
+      "description": "User wellness level"
+    },
+    "rank": {
+      "type": "string",
+      "enum": [
+        "Beginner",
+        "Bronze",
+        "Silver",
+        "Gold",
+        "Platinum",
+        "Diamond"
+      ],
+      "default": "Beginner",
+      "description": "User rank"
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,23 @@
+{
+  "name": "MedicationLog",
+  "type": "object",
+  "properties": {
+    "medication_id": {
+      "type": "string",
+      "description": "ID of the medication"
+    },
+    "taken_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the medication was taken"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "description": "Scheduled time"
+    }
+  },
+  "required": [
+    "medication_id",
+    "taken_at"
+  ]
+}

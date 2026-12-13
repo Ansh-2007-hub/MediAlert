@@ -1,0 +1,94 @@
+{
+  "name": "DoctorAppointment",
+  "type": "object",
+  "properties": {
+    "doctor_name": {
+      "type": "string",
+      "description": "Doctor's name"
+    },
+    "doctor_email": {
+      "type": "string",
+      "description": "Doctor's email"
+    },
+    "specialization": {
+      "type": "string",
+      "description": "Doctor's specialization"
+    },
+    "appointment_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Appointment date and time"
+    },
+    "appointment_type": {
+      "type": "string",
+      "enum": [
+        "virtual",
+        "in-person"
+      ],
+      "default": "virtual",
+      "description": "Type of appointment"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "in-progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled",
+      "description": "Appointment status"
+    },
+    "meeting_link": {
+      "type": "string",
+      "description": "Virtual meeting link"
+    },
+    "room_id": {
+      "type": "string",
+      "description": "Twilio/Vonage room ID"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Appointment notes"
+    },
+    "shared_reports": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Report IDs shared with doctor"
+    },
+    "uploaded_documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Document URLs uploaded during call"
+    },
+    "chat_messages": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Chat messages during consultation"
+    },
+    "doctor_feedback": {
+      "type": "string",
+      "description": "Doctor's feedback"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Patient rating of consultation"
+    },
+    "review": {
+      "type": "string",
+      "description": "Patient review"
+    }
+  },
+  "required": [
+    "doctor_name",
+    "appointment_date"
+  ]
+}

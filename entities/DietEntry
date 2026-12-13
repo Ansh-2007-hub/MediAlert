@@ -1,0 +1,45 @@
+{
+  "name": "DietEntry",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time of meal"
+    },
+    "meal_type": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "description": "Type of meal"
+    },
+    "food_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of food items consumed"
+    },
+    "calories": {
+      "type": "number",
+      "description": "Estimated calories"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Photo of the meal"
+    }
+  },
+  "required": [
+    "date",
+    "meal_type",
+    "food_items"
+  ]
+}

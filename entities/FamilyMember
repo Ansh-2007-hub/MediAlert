@@ -1,0 +1,22 @@
+{
+  "name": "FamilyMember",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the family member"
+    },
+    "mobile_number": {
+      "type": "string",
+      "description": "Mobile number"
+    },
+    "relationship": {
+      "type": "string",
+      "description": "Relationship (e.g., spouse, parent, child)"
+    }
+  },
+  "required": [
+    "name",
+    "mobile_number"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "MindfulnessExercise",
+  "type": "object",
+  "properties": {
+    "date_completed": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When exercise was completed"
+    },
+    "exercise_type": {
+      "type": "string",
+      "enum": [
+        "breathing",
+        "meditation",
+        "yoga",
+        "gratitude",
+        "journaling",
+        "body_scan"
+      ],
+      "description": "Type of exercise"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Duration in minutes"
+    },
+    "guided": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether it was guided"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Reflection notes"
+    },
+    "mood_before": {
+      "type": "string",
+      "description": "Mood before exercise"
+    },
+    "mood_after": {
+      "type": "string",
+      "description": "Mood after exercise"
+    }
+  },
+  "required": [
+    "date_completed",
+    "exercise_type",
+    "duration_minutes"
+  ]
+}

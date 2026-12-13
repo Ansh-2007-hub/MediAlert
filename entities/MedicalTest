@@ -1,0 +1,28 @@
+{
+  "name": "MedicalTest",
+  "type": "object",
+  "properties": {
+    "test_name": {
+      "type": "string",
+      "description": "Name of the medical test"
+    },
+    "test_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the test"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether reminders are active"
+    }
+  },
+  "required": [
+    "test_name",
+    "test_date"
+  ]
+}

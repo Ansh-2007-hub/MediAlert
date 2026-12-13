@@ -1,0 +1,70 @@
+{
+  "name": "Medication",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the medication"
+    },
+    "dosage": {
+      "type": "string",
+      "description": "Dosage information"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of pills/doses available"
+    },
+    "time": {
+      "type": "string",
+      "description": "Time to take medication (HH:MM format)"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "twice_daily",
+        "three_times_daily",
+        "weekly",
+        "as_needed"
+      ],
+      "default": "daily",
+      "description": "How often to take medication"
+    },
+    "additional_times": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional times for multiple daily doses"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When to start taking the medication"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When to stop taking the medication"
+    },
+    "instructions": {
+      "type": "string",
+      "description": "Special instructions"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether alerts are active"
+    },
+    "color": {
+      "type": "string",
+      "default": "#3b82f6",
+      "description": "Color for the medication card"
+    }
+  },
+  "required": [
+    "name",
+    "time"
+  ]
+}

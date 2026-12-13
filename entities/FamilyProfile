@@ -1,0 +1,55 @@
+{
+  "name": "FamilyProfile",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Family member name"
+    },
+    "relationship": {
+      "type": "string",
+      "description": "Relationship to primary user"
+    },
+    "age": {
+      "type": "number",
+      "description": "Age"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Profile photo URL"
+    },
+    "linked_user_email": {
+      "type": "string",
+      "description": "Email if they have their own account"
+    },
+    "privacy_level": {
+      "type": "string",
+      "enum": [
+        "full",
+        "limited",
+        "minimal"
+      ],
+      "default": "full",
+      "description": "What data primary user can see"
+    },
+    "can_view_medications": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow viewing medications"
+    },
+    "can_view_vitals": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow viewing health vitals"
+    },
+    "can_view_goals": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow viewing health goals"
+    }
+  },
+  "required": [
+    "name",
+    "relationship"
+  ]
+}
