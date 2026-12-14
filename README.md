@@ -1,60 +1,75 @@
-# MediAlert
+<div align="center">
+  <img src="docs/banner.svg" alt="MediAlert banner" width="100%" />
+</div>
 
-**A medicine companion that reminds you who, when and which medicine to take — and keeps a family in the loop.**
+<h1 align="center">MediAlert</h1>
 
-MediAlert is a mobile-first web app for people who take medicine every day and for the family members who help them. It tracks a schedule, fires an alert at the right minute, logs each dose, watches stock, and turns consistency into a streak and badges. It also carries the health side of the same routine: vitals, medical tests, appointments, reports and refills.
+<p align="center"><b>The right dose, at the right minute, for the whole family.</b></p>
 
-Built with React 18, Vite, Tailwind CSS, Radix UI and the Base44 platform (auth, entities, LLM calls).
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=20232A" alt="React 18" />
+  <img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind-CSS-38BDF8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/UI-Radix-161618" alt="Radix UI" />
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#the-reminder-loop">Reminder loop</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#limits">Limits</a>
+</p>
 
 ---
 
-## What it does
+MediAlert is a mobile-first web app for people who take medicine every day, and for the family members who help them. It keeps a schedule, fires an alert at the right minute, logs each dose, watches stock, and turns consistency into a streak and badges. The same routine carries the health side: vitals, tests, appointments, reports and refills.
 
-| Area | Feature |
+## At a glance
+
+| | |
 |---|---|
-| 💊 **Medications** | Add by hand or scan a medicine QR code. Name, dosage, time, extra daily times, quantity, expiry. |
-| ⏰ **Dose alerts** | A timer checks the schedule every 10 seconds and opens an alert at the exact minute. Dismiss it to log the dose and reduce stock. Snooze for 5 minutes. |
-| 📉 **Low stock** | When quantity drops under 5, a low-stock card offers to add the item to a shopping list. |
-| 🔥 **Streak** | Counts consecutive days with every dose logged, and awards badges at 7, 30 and 100 days. |
-| 🏆 **Wellness score** | A daily score built from adherence, badges and completed goals. |
-| 👨‍👩‍👧 **Family dashboard** | Family members, goals, a shared calendar, emergency contacts and a leaderboard. |
-| 🩺 **Health records** | Vitals, wearable data, medical documents, medical tests, doctor appointments and consultations. |
-| 🤖 **AI check-in** | A proactive coach reads recent logs, goals and vitals and writes a short check-in. |
-| 🗣️ **Languages** | The UI reads its strings from a translation helper, so a new language is a data change. |
+| **Type** | Mobile-first health companion |
+| **Frontend** | React 18, Vite, Tailwind CSS, Radix UI |
+| **Backend** | Base44 (auth, entities, LLM calls) |
+| **Shape** | 12 screens, 25+ entities, local alert timer |
 
-## Pages
+## Features
 
-`Home` · `Medications` · `HealthTracking` · `HealthInsights` · `MedicalTests` · `DoctorConsultations` · `FamilyDashboard` · `RefillAutomation` · `Achievements` · `Reports` · `Profile` · `Settings`
+| Area | What it does |
+|---|---|
+| **Medications** | Add by hand or scan a medicine QR code. Name, dosage, time, extra daily times, quantity, expiry. |
+| **Dose alerts** | A timer checks the schedule every 10 seconds and opens an alert at the exact minute. Dismiss it to log the dose and reduce stock. Snooze for 5 minutes. |
+| **Low stock** | Under 5 units, a card offers to add the item to the shopping list. |
+| **Streak** | Counts consecutive days with every dose logged, and awards badges at 7, 30 and 100 days. |
+| **Wellness score** | A daily score built from adherence, badges and completed goals. |
+| **Family dashboard** | Members, goals, a shared calendar, emergency contacts and a leaderboard. |
+| **Health records** | Vitals, wearable data, documents, medical tests, appointments and consultations. |
+| **AI check-in** | A coach reads recent logs, goals and vitals and writes a short check-in. |
+| **Languages** | UI strings come from a translation helper, so a new language is a data change. |
 
-Each page maps to a file in `src/pages/` and is opened through `createPageUrl()`.
-
-## How the reminder loop works
+## The reminder loop
 
 ```mermaid
 flowchart LR
-    A[Medication entity<br/>time + additional_times] --> B[Timer every 10 s]
+    A[Medication<br/>time + additional_times] --> B[Timer every 10 s]
     B --> C{Clock matches<br/>a dose time?}
-    C -- yes --> D[MedicationAlert overlay]
+    C -- yes --> D[MedicationAlert]
     D -- dismiss --> E[Create MedicationLog]
     E --> F[quantity - 1]
     F --> G{quantity < 5?}
-    G -- yes --> H[LowStockAlert + shopping list]
-    D -- snooze --> I[Hide for 5 min, then show again]
+    G -- yes --> H[LowStockAlert<br/>+ shopping list]
+    D -- snooze --> I[Hide 5 min,<br/>then show again]
 ```
 
 The streak is calculated from `MedicationLog` dates, so it always matches saved data. A day with no log ends the streak.
 
-## Data model
+## Screens
 
-Entities live in `entities/` and are read through the Base44 client:
+`Home` · `Medications` · `HealthTracking` · `HealthInsights` · `MedicalTests` · `DoctorConsultations` · `FamilyDashboard` · `RefillAutomation` · `Achievements` · `Reports` · `Profile` · `Settings`
 
-- Core: `Medication`, `MedicationLog`, `MedicineDatabase`, `MedicalTest`, `MedicalDocument`, `DoctorAppointment`, `RefillRequest`, `Pharmacy`
-- Health: `HealthVital`, `WearableData`, `WellnessScore`, `HealthGoal`, `DietEntry`, `NutritionPlan`
-- Behaviour: `Badge`, `MoodEntry`, `MindfulnessExercise`, `AICheckIn`, `ChatMessage`
-- Family: `FamilyProfile`, `FamilyMember`, `FamilyEvent`, `FamilyGoal`, `EmergencyContact`
-- System: `NotificationSettings`, `ShoppingList`
+Each screen is a file in `src/pages/`, opened through `createPageUrl()`.
 
-## Run locally
+## Quick start
 
 ```bash
 npm install
@@ -64,24 +79,32 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-### Environment
+| Script | Job |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` | Production build |
+| `npm run preview` | Serve the build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc` over `jsconfig.json` |
+
+## Configuration
 
 | Variable | What it is |
 |---|---|
 | `VITE_BASE44_APP_ID` | Your Base44 app id |
 | `VITE_BASE44_APP_BASE_URL` | Your Base44 backend URL |
 
-### Scripts
+## Data model
 
-```bash
-npm run dev        # dev server
-npm run build      # production build
-npm run preview    # serve the build
-npm run lint       # eslint
-npm run typecheck  # tsc over jsconfig.json
-```
+Entities live in `entities/` and are read through the Base44 client.
 
-## Project layout
+- **Core** — `Medication`, `MedicationLog`, `MedicineDatabase`, `MedicalTest`, `MedicalDocument`, `DoctorAppointment`, `RefillRequest`, `Pharmacy`
+- **Health** — `HealthVital`, `WearableData`, `WellnessScore`, `HealthGoal`, `DietEntry`, `NutritionPlan`
+- **Behaviour** — `Badge`, `MoodEntry`, `MindfulnessExercise`, `AICheckIn`, `ChatMessage`
+- **Family** — `FamilyProfile`, `FamilyMember`, `FamilyEvent`, `FamilyGoal`, `EmergencyContact`
+- **System** — `NotificationSettings`, `ShoppingList`
+
+## Project structure
 
 ```text
 .
@@ -106,9 +129,9 @@ npm run typecheck  # tsc over jsconfig.json
 
 ## Limits
 
-- Dose alerts only fire while a tab is open. This is a web app, not a native alarm clock, and browsers do not allow background timers to wake a closed tab.
-- Data comes from Base44 entities. Without a configured app the screens render empty states.
-- The app is a record-keeping helper. It is not a medical device and does not give medical advice.
+- Dose alerts fire only while a tab is open. This is a web app, not a native alarm clock, and browsers do not wake a closed tab to ring.
+- Data comes from Base44 entities. Without a configured app, screens show empty states.
+- MediAlert keeps records. It is not a medical device and gives no medical advice.
 
 ## License
 
